@@ -1,0 +1,297 @@
+/* Core Styling Reset & Font Face Engine Configuration */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at 50% 50%, #1a102f 0%, #0b0617 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #f1f5f9;
+}
+
+/* Master Responsive Twin Layout Container */
+.player-wrapper {
+    display: flex;
+    background: rgba(23, 14, 44, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(168, 85, 247, 0.15);
+    border-radius: 30px;
+    width: 820px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(168, 85, 247, 0.1);
+}
+
+/* Main Playing Card Panel (Left Segment) */
+.main-player {
+    flex: 1.2;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid rgba(168, 85, 247, 0.1);
+}
+
+.app-title {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    color: #a855f7;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+/* Album Art Display Architecture with Adaptive Glow System */
+.album-container {
+    width: 220px;
+    height: 220px;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.album-art {
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Album rotation effect if audio is streaming */
+.player-wrapper.playing .album-art {
+    transform: scale(1.04);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.25);
+}
+
+/* Metadata Configuration */
+.track-metadata {
+    text-align: center;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.track-metadata h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-metadata p {
+    font-size: 0.95rem;
+    color: #94a3b8;
+}
+
+/* Scrubbing Track Interface Configuration */
+.progress-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.time-stamp {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+    min-width: 35px;
+}
+
+input[type="range"] {
+    flex: 1;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #2e1e4e;
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+    transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+}
+
+/* Core Interface Control Alignment Matrix */
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.ctrl-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    fill: #cbd5e1;
+    transition: all 0.2s ease;
+}
+
+.ctrl-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.ctrl-btn:hover {
+    fill: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.ctrl-btn.play-master {
+    width: 64px;
+    height: 64px;
+    background: #10b981;
+    fill: #06040a;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.ctrl-btn.play-master:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+    fill: #06040a;
+    background: #34d399;
+}
+
+/* Volume Control Strip Layout */
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 60%;
+}
+
+.vol-icon {
+    width: 18px;
+    height: 18px;
+    fill: #64748b;
+}
+
+/* Playlist Sidebar Modular Design Block (Right Segment) */
+.playlist-sidebar {
+    flex: 0.9;
+    padding: 40px 30px;
+    background: rgba(11, 6, 23, 0.4);
+    display: flex;
+    flex-direction: column;
+}
+
+.playlist-sidebar h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #f1f5f9;
+}
+
+.playlist-tracks {
+    list-style: none;
+    overflow-y: auto;
+    max-height: 340px;
+    padding-right: 5px;
+}
+
+/* Custom Styled Sidebar Scrollbar */
+.playlist-tracks::-webkit-scrollbar {
+    width: 4px;
+}
+.playlist-tracks::-webkit-scrollbar-thumb {
+    background: #2e1e4e;
+    border-radius: 10px;
+}
+
+.track-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+}
+
+.track-row:hover {
+    background: rgba(168, 85, 247, 0.08);
+}
+
+.track-row.active-row {
+    background: rgba(168, 85, 247, 0.15);
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+.row-details {
+    flex: 1;
+    overflow: hidden;
+}
+
+.row-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ffffff;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.track-row.active-row .row-title {
+    color: #10b981;
+}
+
+.row-artist {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.row-duration {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Media Queries Matrix for Mobile Viewports Optimization */
+@media (max-width: 768px) {
+    .player-wrapper {
+        flex-direction: column;
+        width: 100%;
+        max-width: 400px;
+    }
+    .main-player {
+        border-right: none;
+        border-bottom: 1px solid rgba(168, 85, 247, 0.1);
+        padding: 30px 24px;
+    }
+    .playlist-sidebar {
+        padding: 24px;
+    }
+}
